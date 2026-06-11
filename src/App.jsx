@@ -80,10 +80,6 @@ function Header({ active }) {
             {item.label}
           </a>
         ))}
-        <a href={GPS_URL} target="_blank" rel="noopener noreferrer" onMouseEnter={() => setHoverKey('gps')} onMouseLeave={() => setHoverKey(null)}
-          style={{ ...navPillStyle({ key: 'gps' }), marginLeft: 'auto', borderColor: 'rgba(201,169,97,0.4)' }}>
-          GP Settlements&nbsp;&#8599;
-        </a>
       </nav>
     </header>
   );
@@ -366,10 +362,12 @@ export default function App() {
 
   return (
     <div className="gp-app" id="top" style={{ backgroundColor: COLORS.paper, color: COLORS.ink, minHeight: '100vh', fontFamily: SANS }}>
+      {/* page frame — thin light border inset from the viewport edges */}
+      <div aria-hidden="true" style={{ position: 'fixed', top: '8px', left: '8px', right: '8px', bottom: '8px', border: '1px solid rgba(245,242,232,0.7)', pointerEvents: 'none', zIndex: 1000 }} />
       <style>{`
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { margin: 0; }
+        body { margin: 0; background: ${COLORS.green900}; }
         a { color: inherit; }
         @media (max-width: 768px) {
           .gp-app { overflow-x: hidden; }
